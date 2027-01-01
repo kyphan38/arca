@@ -1,0 +1,23 @@
+# Monthly library updates: one grouped pull request for minor and patch versions, one for security fixes.
+# There are no tests here: check that the Cloudflare build passed, then merge by hand.
+# Major versions are left out on purpose: the owner picks them from the upkeep deps report.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    # A week's wait: hijacked releases are usually found within days. Security fixes do not wait.
+    cooldown:
+      default-days: 7
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: "*"
+        update-types: [version-update:semver-major]
